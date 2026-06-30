@@ -1,0 +1,32 @@
+COMPANY:CODTECH IT SOLUTIONS
+
+NAME:POTRU POOJA SRI
+
+INTERN ID:CITS4034
+
+DOMAIN:VLSI
+
+DURATION:6 WEEKS
+module binary_multiplier_2x2(
+    input  [1:0] A,
+    input  [1:0] B,
+    output [3:0] P
+);
+
+wire w0, w1, w2, w3;
+wire c1;
+
+// Partial products
+assign w0 = A[0] & B[0];
+assign w1 = A[1] & B[0];
+assign w2 = A[0] & B[1];
+assign w3 = A[1] & B[1];
+
+// Product bits
+assign P[0] = w0;
+assign P[1] = w1 ^ w2;
+assign c1   = w1 & w2;
+assign P[2] = w3 ^ c1;
+assign P[3] = w3 & c1;
+
+endmodule
